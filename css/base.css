@@ -1,0 +1,204 @@
+/* Variables globales, reset et typographie */
+
+:root {
+  /* ── Surfaces ─────────────────────────────────── */
+  --color-bg:             #08101f;
+  --color-bg-secondary:   #0c1428;
+  --color-surface:        rgba(18, 24, 46, 0.95);
+  --color-surface-alt:    rgba(22, 30, 54, 0.96);
+  --color-surface-high:   rgba(28, 38, 66, 0.97);
+  --color-surface-glass:  rgba(14, 20, 40, 0.84);
+
+  /* ── Borders ──────────────────────────────────── */
+  --color-border:         rgba(110, 135, 200, 0.22);
+  --color-border-light:   rgba(160, 185, 235, 0.38);
+  --color-border-strong:  rgba(215, 185, 100, 0.46);
+  --color-border-glow:    rgba(215, 185, 100, 0.24);
+
+  /* ── Accent / Or vieilli ─────────────────────── */
+  --color-accent:         #d4b86a;
+  --color-accent-bright:  #f0d888;
+  --color-accent-hover:   #edd596;
+  --color-accent-dark:    #896b28;
+  --color-accent-glow:    rgba(212, 184, 106, 0.30);
+  --color-accent-shadow:  rgba(68, 48, 10, 0.44);
+  --color-accent-subtle:  rgba(212, 184, 106, 0.07);
+
+  /* ── Joueur 1 — Bleu Acier ───────────────────── */
+  --color-p1:             #5b9eff;
+  --color-p1-bright:      #88bfff;
+  --color-p1-dark:        #18389a;
+  --color-p1-glow:        rgba(91, 158, 255, 0.36);
+  --color-p1-surface:     rgba(18, 42, 110, 0.54);
+  --color-p1-deep:        rgba(8, 20, 62, 0.96);
+
+  /* ── Joueur 2 — Rouge Empire ──────────────────── */
+  --color-p2:             #e05555;
+  --color-p2-bright:      #ff8888;
+  --color-p2-dark:        #7a1820;
+  --color-p2-glow:        rgba(224, 85, 85, 0.34);
+  --color-p2-surface:     rgba(92, 16, 26, 0.50);
+  --color-p2-deep:        rgba(54, 6, 14, 0.96);
+
+  /* ── Texte ────────────────────────────────────── */
+  --color-text:           #eef4ff;
+  --color-text-soft:      #ccd8f0;
+  --color-text-muted:     #9db0d0;
+  --color-text-dim:       #6a7fa8;
+
+  /* ── Statuts ──────────────────────────────────── */
+  --color-success:        #38d494;
+  --color-success-glow:   rgba(56, 212, 148, 0.30);
+  --color-warning:        #f0c050;
+  --color-danger:         #ef6070;
+  --color-danger-glow:    rgba(239, 96, 112, 0.30);
+
+  /* ── UI tactique ──────────────────────────────── */
+  --color-grid:           rgba(80, 110, 180, 0.09);
+  --color-scan:           rgba(70, 170, 255, 0.05);
+
+  /* ── Plateau ──────────────────────────────────── */
+  --cell-size:            72px;
+  --panel-width:          286px;
+  --cell-dark:            linear-gradient(148deg, #0e1830 0%, #172038 100%);
+  --cell-light:           linear-gradient(148deg, #172038 0%, #1e2a46 100%);
+
+  /* ── Typographie ──────────────────────────────── */
+  --font-display:         'Cinzel', 'Georgia', serif;
+  --font-ui:              'Rajdhani', 'Segoe UI', sans-serif;
+
+  --fs-xs:   0.71rem;
+  --fs-sm:   0.84rem;
+  --fs-base: 1rem;
+  --fs-lg:   1.125rem;
+  --fs-xl:   1.375rem;
+  --fs-2xl:  1.75rem;
+  --fs-3xl:  2.25rem;
+  --fs-4xl:  3rem;
+
+  --fw-normal:   400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+
+  /* ── Espacement ───────────────────────────────── */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* ── Rayons ───────────────────────────────────── */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  /* ── Ombres ───────────────────────────────────── */
+  --shadow-xs:          0 2px 8px rgba(0, 0, 0, 0.26);
+  --shadow-sm:          0 8px 24px rgba(0, 0, 0, 0.32);
+  --shadow-md:          0 18px 44px rgba(0, 0, 0, 0.44);
+  --shadow-lg:          0 32px 80px rgba(0, 0, 0, 0.52);
+  --shadow-panel:       0 12px 36px rgba(0, 0, 0, 0.36), 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow-glow-accent: 0 0 36px var(--color-accent-glow);
+  --shadow-inner:       inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  /* ── Transitions ──────────────────────────────── */
+  --transition-fast:   150ms ease;
+  --transition-base:   240ms ease;
+  --transition-slow:   400ms ease;
+  --transition-bounce: 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Garantit que [hidden] masque toujours l'élément, même si une règle author définit display: flex/grid */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  font-size: 16px;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-weight: var(--fw-normal);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  color: var(--color-text);
+  background:
+    radial-gradient(ellipse at 14% 16%, rgba(91, 158, 255, 0.16), transparent 32%),
+    radial-gradient(ellipse at 86% 10%, rgba(212, 184, 106, 0.14), transparent 28%),
+    radial-gradient(ellipse at 50% 96%, rgba(224, 85, 85, 0.10), transparent 36%),
+    radial-gradient(ellipse at 50% 48%, rgba(24, 40, 96, 0.26), transparent 64%),
+    linear-gradient(180deg, #0d1628 0%, #080e1a 100%);
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  height: 100%;
+  isolation: isolate;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: var(--font-ui);
+  cursor: pointer;
+  border: none;
+  background: none;
+  touch-action: manipulation; /* supprime le délai 300ms sur mobile */
+}
+
+button:focus-visible,
+[role='gridcell']:focus-visible {
+  outline: 2px solid rgba(237, 213, 150, 0.92);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,906 @@
+/* Plateau, cases et unités */
+
+/* ── Grille du plateau ──────────────────────────── */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, var(--cell-size));
+  grid-template-rows: repeat(8, var(--cell-size));
+  padding: 12px;
+  border: 1px solid rgba(212, 184, 106, 0.42);
+  border-radius: 20px;
+  background:
+    linear-gradient(160deg, rgba(22, 16, 6, 0.96), rgba(16, 12, 4, 0.98));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 0 0 1px rgba(212, 184, 106, 0.20),
+    0 28px 70px rgba(0, 0, 0, 0.48),
+    0 0 50px rgba(0, 0, 0, 0.28);
+  transform: perspective(1200px) rotateX(6deg);
+  transform-origin: center bottom;
+  transition: transform var(--transition-slow), box-shadow var(--transition-slow);
+  position: relative;
+}
+
+/* Léger filet intérieur */
+.board::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.board:hover {
+  transform: perspective(1200px) rotateX(3.5deg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 0 0 1px rgba(212, 184, 106, 0.26),
+    0 36px 80px rgba(0, 0, 0, 0.44),
+    0 0 70px rgba(0, 0, 0, 0.24);
+}
+
+/* ── Cases ──────────────────────────────────────── */
+
+.cell {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition:
+    filter var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+  overflow: hidden;
+}
+
+/* Lumière de surface */
+.cell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 50%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.cell--dark  { background: var(--cell-dark); }
+.cell--light { background: var(--cell-light); }
+
+.cell:hover {
+  filter: brightness(1.22);
+  z-index: 2;
+}
+
+.cell:hover .unit-stack--single .unit-piece {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.cell:hover .unit-stack--multiple .unit-piece {
+  filter: brightness(1.04);
+}
+
+/* ── Territoires ────────────────────────────────── */
+
+.cell--neutral {}
+
+.cell--player-one {
+  background:
+    linear-gradient(150deg,
+      rgba(50, 88, 170, 0.78) 0%,
+      rgba(18, 36, 88, 0.98) 100%
+    ) !important;
+  box-shadow:
+    inset 0 0 28px rgba(91, 158, 255, 0.26),
+    inset 0 1px 0 rgba(140, 192, 255, 0.20);
+}
+
+/* Motif diagonal subtil sur territoire J1 */
+.cell--player-one::after {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 6px,
+      rgba(91, 158, 255, 0.06) 6px,
+      rgba(91, 158, 255, 0.06) 7px
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 50%);
+}
+
+.cell--player-two {
+  background:
+    linear-gradient(150deg,
+      rgba(130, 32, 44, 0.78) 0%,
+      rgba(66, 12, 20, 0.98) 100%
+    ) !important;
+  box-shadow:
+    inset 0 0 28px rgba(224, 85, 85, 0.24),
+    inset 0 1px 0 rgba(255, 148, 148, 0.18);
+}
+
+.cell--player-two::after {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 6px,
+      rgba(224, 85, 85, 0.07) 6px,
+      rgba(224, 85, 85, 0.07) 7px
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 50%);
+}
+
+/* ── Labels visibles sur les cases spéciales ────── */
+
+.cell--bonus-atk::before,
+.cell--bonus-def::before,
+.cell--trap::before {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  font-size: 0.46rem;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 4;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+.cell--bonus-atk::before {
+  content: '+ATK';
+  color: rgb(56, 212, 120);
+  background: rgba(6, 22, 12, 0.82);
+  box-shadow: 0 0 6px rgba(56, 212, 120, 0.30);
+}
+
+.cell--bonus-def::before {
+  content: '+DEF';
+  color: rgb(80, 160, 255);
+  background: rgba(6, 12, 30, 0.82);
+  box-shadow: 0 0 6px rgba(80, 160, 255, 0.30);
+}
+
+.cell--trap::before {
+  content: 'PIÈGE';
+  color: rgb(224, 120, 60);
+  background: rgba(22, 8, 2, 0.82);
+  box-shadow: 0 0 6px rgba(224, 120, 60, 0.30);
+}
+
+.cell--bonus-atk {
+  background:
+    linear-gradient(150deg,
+      rgba(40, 160, 80, 0.52) 0%,
+      rgba(16, 76, 36, 0.92) 100%
+    ) !important;
+  box-shadow: inset 0 0 22px rgba(56, 212, 120, 0.18);
+}
+
+.cell--bonus-atk::after {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 5px,
+      rgba(56, 212, 120, 0.07) 5px,
+      rgba(56, 212, 120, 0.07) 6px
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 50%);
+}
+
+.cell--bonus-def {
+  background:
+    linear-gradient(150deg,
+      rgba(36, 96, 180, 0.52) 0%,
+      rgba(12, 40, 100, 0.92) 100%
+    ) !important;
+  box-shadow: inset 0 0 22px rgba(80, 160, 255, 0.18);
+}
+
+.cell--bonus-def::after {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 5px,
+      rgba(80, 160, 255, 0.07) 5px,
+      rgba(80, 160, 255, 0.07) 6px
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 50%);
+}
+
+.cell--trap {
+  background:
+    linear-gradient(150deg,
+      rgba(116, 52, 18, 0.56) 0%,
+      rgba(72, 28, 8, 0.92) 100%
+    ) !important;
+  box-shadow: inset 0 0 20px rgba(224, 120, 60, 0.16);
+}
+
+/* ── Animation states ───────────────────────────── */
+
+.cell--bonus-collected {
+  animation: bonusCollected 0.7s ease both;
+}
+
+.cell--trap-triggered {
+  animation: trapTriggered 0.7s ease both;
+}
+
+/* ── États d'interaction ────────────────────────── */
+
+.cell--selected {
+  box-shadow:
+    inset 0 0 0 2px rgba(237, 213, 150, 0.98),
+    inset 0 0 16px rgba(212, 184, 106, 0.22),
+    0 0 24px rgba(212, 184, 106, 0.34);
+  z-index: 3;
+}
+
+.cell--valid-move {
+  box-shadow:
+    inset 0 0 0 2px rgba(56, 212, 148, 0.82),
+    0 0 20px rgba(56, 212, 148, 0.22);
+}
+
+.cell--valid-move::before {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(120, 240, 196, 0.96), rgba(32, 180, 128, 0.96));
+  box-shadow:
+    0 0 18px rgba(56, 212, 148, 0.44),
+    0 0 6px rgba(56, 212, 148, 0.9);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cell--attackable {
+  box-shadow:
+    inset 0 0 0 2px rgba(239, 96, 112, 0.88),
+    0 0 22px rgba(239, 96, 112, 0.26);
+}
+
+.cell--attackable::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 10px;
+  border: 1px solid rgba(239, 96, 112, 0.44);
+  background: rgba(239, 96, 112, 0.06);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cell--ranged-attackable {
+  box-shadow:
+    inset 0 0 0 2px rgba(251, 191, 36, 0.88),
+    0 0 22px rgba(251, 191, 36, 0.26);
+}
+
+.cell--ranged-attackable::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 10px;
+  border: 1px solid rgba(251, 191, 36, 0.52);
+  background: rgba(251, 191, 36, 0.07);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cell--refused {
+  box-shadow:
+    inset 0 0 0 2px rgba(239, 96, 112, 0.94),
+    0 0 20px rgba(239, 96, 112, 0.28);
+}
+
+/* ── Stack d'unités ─────────────────────────────── */
+
+.unit-stack {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  /* pointer-events: auto permet le hover pour les tooltips ;
+     les clics continuent de remonter via bubbling jusqu'à la case */
+  pointer-events: auto;
+  cursor: default;
+}
+
+/* Unité seule : grande pièce centrée */
+.unit-stack--single {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.unit-stack--single .unit-piece {
+  width: clamp(34px, 60%, 48px);
+  height: clamp(34px, 60%, 48px);
+}
+
+/* Pile multiple : mini-grille tactique, max 4 pièces visibles */
+.unit-stack--multiple {
+  display: grid;
+  place-items: center;
+}
+
+.unit-stack--multiple .unit-piece {
+  position: absolute;
+  width: clamp(22px, 34%, 30px);
+  height: clamp(22px, 34%, 30px);
+  transform-origin: center;
+}
+
+.unit-stack--multiple .unit-piece:nth-child(1) {
+  top: 14%;
+  left: 14%;
+  z-index: 4;
+  transform: rotate(-8deg);
+}
+
+.unit-stack--multiple .unit-piece:nth-child(2) {
+  top: 14%;
+  right: 14%;
+  z-index: 3;
+  transform: rotate(6deg);
+}
+
+.unit-stack--multiple .unit-piece:nth-child(3) {
+  bottom: 14%;
+  left: 14%;
+  z-index: 2;
+  transform: rotate(-4deg);
+}
+
+.unit-stack--multiple .unit-piece:nth-child(4) {
+  bottom: 14%;
+  right: 14%;
+  z-index: 1;
+  transform: rotate(8deg);
+}
+
+.unit-stack--multiple .unit-piece:nth-child(3),
+.unit-stack--multiple .unit-piece:nth-child(4) {
+  filter: brightness(0.88) saturate(0.92);
+}
+
+/* Badge de quantité */
+.unit-count-badge {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: 0.56rem;
+  font-weight: var(--fw-bold);
+  color: #111;
+  background: linear-gradient(180deg, var(--color-accent-hover), var(--color-accent));
+  box-shadow:
+    0 2px 6px rgba(68, 48, 10, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  z-index: 5;
+  letter-spacing: 0.02em;
+}
+
+/* ── Animations d'unités ────────────────────────── */
+
+@keyframes unitIdle {
+  0%, 100% { transform: translateY(0px);   }
+  50%       { transform: translateY(-2px);  }
+}
+
+@keyframes unitSelectedPulse {
+  0%, 100% {
+    transform: translateY(-4px) scale(1.13);
+    filter: brightness(1.10);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.16);
+    filter: brightness(1.22);
+  }
+}
+
+@keyframes unitSelectedPulseMultiple {
+  0%, 100% { filter: brightness(1.14) saturate(1.10); }
+  50%       { filter: brightness(1.28) saturate(1.20); }
+}
+
+/* ── Pièce d'unité ──────────────────────────────── */
+
+.unit-piece {
+  --unit-glow: rgba(255, 255, 255, 0.22);
+  position: relative;
+  border-radius: 16px;
+
+  /* Bordure : anneau métallique + liseré coloré selon joueur */
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f5f8ff;
+  transition:
+    transform var(--transition-bounce),
+    box-shadow var(--transition-base),
+    filter var(--transition-base);
+  overflow: hidden;
+  backdrop-filter: blur(3px);
+  will-change: transform, box-shadow;
+}
+
+/* Anneau intérieur métallique */
+.unit-piece::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.unit-piece__frame,
+.unit-piece__icon,
+.unit-piece__glyph {
+  position: absolute;
+}
+
+/* Reflet sphérique : simule une surface convexe éclairée en haut-gauche */
+.unit-piece__frame {
+  inset: 1px;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 30% 22%,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.07) 36%,
+      transparent 60%),
+    linear-gradient(175deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      transparent 55%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Icône SVG (utilisée comme masque CSS — la forme opaque du SVG laisse passer le dégradé) */
+.unit-piece__icon {
+  inset: 7px;
+  background:
+    linear-gradient(155deg,
+      rgba(255, 255, 255, 1.00) 0%,
+      rgba(230, 242, 255, 0.94) 45%,
+      rgba(195, 218, 255, 0.82) 100%);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.44));
+  z-index: 3;
+}
+
+/* Abréviation de secours (quand le masque SVG ne se charge pas) */
+.unit-piece__glyph {
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.34rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.68);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Flottement subtil des unités au repos */
+.unit-stack--single .unit-piece {
+  animation: unitIdle 3.8s ease-in-out infinite;
+}
+
+/* Sélection : pièce unique — animation de lévitation pulsante */
+.cell--selected .unit-stack--single .unit-piece {
+  animation: unitSelectedPulse 1.5s ease-in-out infinite;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.54),
+    0 0 32px rgba(212, 184, 106, 0.36),
+    0 0 0 2px rgba(237, 213, 150, 0.70) !important;
+}
+
+/* Sélection : premier élément d'une pile — glow animé */
+.cell--selected .unit-stack--multiple .unit-piece:nth-child(1) {
+  animation: unitSelectedPulseMultiple 1.4s ease-in-out infinite;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.50),
+    0 0 22px rgba(212, 184, 106, 0.22);
+}
+
+.cell--selected .unit-count-badge {
+  transform: scale(1.10);
+  box-shadow: 0 0 10px rgba(212, 184, 106, 0.40);
+}
+
+/* ── Couleurs des pièces par joueur ─────────────── */
+
+.unit-piece--player-one {
+  --unit-glow: rgba(91, 158, 255, 0.08);
+  background:
+    radial-gradient(circle at 30% 24%,
+      rgba(210, 232, 255, 1.00) 0%,
+      rgba(80, 138, 240, 0.97) 46%,
+      rgba(14, 38, 110, 1.00) 100%
+    );
+  border-color: rgba(140, 192, 255, 0.28);
+  box-shadow:
+    0 4px 10px rgba(16, 60, 180, 0.22),
+    0 10px 7px -7px rgba(2, 4, 14, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.unit-piece--player-two {
+  --unit-glow: rgba(224, 85, 85, 0.08);
+  background:
+    radial-gradient(circle at 30% 24%,
+      rgba(255, 210, 210, 1.00) 0%,
+      rgba(220, 76, 96, 0.97) 46%,
+      rgba(84, 10, 20, 1.00) 100%
+    );
+  border-color: rgba(255, 160, 160, 0.26);
+  box-shadow:
+    0 4px 10px rgba(130, 18, 36, 0.22),
+    0 10px 7px -7px rgba(2, 4, 14, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+/* Glow coloré au hover selon le joueur */
+.cell:hover .unit-piece--player-one {
+  box-shadow:
+    0 6px 14px rgba(16, 60, 180, 0.30),
+    0 0 10px rgba(91, 158, 255, 0.08),
+    0 10px 7px -7px rgba(2, 4, 14, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.cell:hover .unit-piece--player-two {
+  box-shadow:
+    0 6px 14px rgba(130, 18, 36, 0.30),
+    0 0 10px rgba(224, 85, 85, 0.08),
+    0 10px 7px -7px rgba(2, 4, 14, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+/* ── Masques SVG par type d'unité ───────────────── */
+
+.unit-piece[data-type='soldier'] .unit-piece__icon {
+  mask-image: url('../assets/units/soldier.svg');
+  -webkit-mask-image: url('../assets/units/soldier.svg');
+}
+
+.unit-piece[data-type='cavalry'] .unit-piece__icon {
+  mask-image: url('../assets/units/cavalry.svg');
+  -webkit-mask-image: url('../assets/units/cavalry.svg');
+}
+
+.unit-piece[data-type='tank'] .unit-piece__icon {
+  mask-image: url('../assets/units/tank.svg');
+  -webkit-mask-image: url('../assets/units/tank.svg');
+}
+
+/* ── Forme de la pièce par type ─────────────────── */
+
+/* Soldat : jeton rond */
+.unit-piece--soldier {
+  border-radius: 50%;
+}
+
+/* Cavalier : pièce ronde */
+.unit-piece--cavalry {
+  border-radius: 50%;
+}
+
+/* Tank : jeton rond */
+.unit-piece--tank {
+  border-radius: 50%;
+}
+
+/* ── Inset du masque par type (taille normale) ──── */
+
+.unit-piece--soldier .unit-piece__icon {
+  inset: 2px;
+}
+
+.unit-piece--cavalry .unit-piece__icon {
+  inset: 5px;
+}
+
+.unit-piece--tank .unit-piece__icon {
+  inset: 2px;
+}
+
+/* ── Inset du masque dans les piles (pièces mini) ─ */
+
+.unit-stack--multiple .unit-piece__icon {
+  inset: 4px;
+}
+
+.unit-stack--multiple .unit-piece--soldier .unit-piece__icon {
+  inset: 2px;
+}
+
+.unit-stack--multiple .unit-piece--cavalry .unit-piece__icon {
+  inset: 4px;
+}
+
+.unit-stack--multiple .unit-piece--tank .unit-piece__icon {
+  inset: 2px;
+}
+
+.unit-stack--multiple .unit-piece__glyph {
+  font-size: 0.28rem;
+}
+
+/* ── États spéciaux des unités ──────────────────── */
+
+.unit-piece--charged {
+  box-shadow:
+    0 8px 22px rgba(180, 130, 16, 0.52),
+    0 0 18px rgba(255, 210, 60, 0.44),
+    0 14px 10px -8px rgba(2, 4, 14, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 0 0 2px rgba(255, 200, 60, 0.60) !important;
+}
+
+.unit-piece--heavy {
+  box-shadow:
+    0 8px 22px rgba(180, 40, 20, 0.52),
+    0 0 18px rgba(255, 90, 50, 0.44),
+    0 14px 10px -8px rgba(2, 4, 14, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 0 0 2px rgba(255, 80, 40, 0.60) !important;
+}
+
+.unit-piece--bonus {
+  box-shadow:
+    0 8px 22px rgba(20, 140, 60, 0.52),
+    0 0 18px rgba(56, 212, 120, 0.40),
+    0 14px 10px -8px rgba(2, 4, 14, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 0 0 2px rgba(56, 212, 120, 0.50) !important;
+}
+
+.unit-piece--malus {
+  box-shadow:
+    0 8px 22px rgba(130, 40, 20, 0.52),
+    0 0 18px rgba(239, 96, 112, 0.32),
+    0 14px 10px -8px rgba(2, 4, 14, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 0 0 2px rgba(239, 96, 112, 0.44) !important;
+}
+
+.unit-piece--defending {
+  box-shadow:
+    0 8px 22px rgba(40, 100, 200, 0.48),
+    0 0 20px rgba(100, 180, 255, 0.38),
+    0 14px 10px -8px rgba(2, 4, 14, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 0 0 2px rgba(100, 180, 255, 0.55) !important;
+}
+
+/* ── Désactiver la perspective 3D sur mobile ─────── */
+
+@media (max-width: 768px) {
+  .board,
+  .board:hover {
+    transform: none;
+  }
+}
+
+/* ── Ajustements visuels sur petits écrans ───────── */
+
+@media (max-width: 480px) {
+  .board {
+    border-radius: 12px;
+  }
+
+  /* Réduire les labels "+ATK" etc. sur petites cases */
+  .cell--bonus-atk::before,
+  .cell--bonus-def::before,
+  .cell--trap::before {
+    font-size: 0.38rem;
+    padding: 1px 2px;
+    top: 2px;
+    left: 2px;
+  }
+
+  /* Pièces unité unique – légèrement plus petites */
+  .unit-stack--single .unit-piece {
+    width: clamp(24px, 58%, 42px);
+    height: clamp(24px, 58%, 42px);
+  }
+
+  /* Coordonnées plus compactes */
+  .board-coords__col-label,
+  .board-coords__row-label {
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
+  }
+}
+
+@media (max-width: 360px) {
+  .board-coords__col-label,
+  .board-coords__row-label {
+    font-size: 0.48rem;
+    letter-spacing: 0;
+  }
+}
+
+/* ── Étiquettes de coordonnées ──────────────────── */
+
+.board-coords__cols,
+.board-coords__rows {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: rgba(212, 184, 106, 0.62);
+  letter-spacing: 0.14em;
+}
+
+.board-coords__cols { display: flex; }
+
+.board-coords__col-label {
+  width: calc(var(--cell-size) + 3px);
+  text-align: center;
+  padding-bottom: 10px;
+}
+
+.board-coords__rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.board-coords__row-label {
+  height: calc(var(--cell-size) + 3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 10px;
+}
+
+/* ═══════════════════════════════════════════════════
+   GRAVEYARD — PIÈCES ÉLIMINÉES (style échecs)
+═══════════════════════════════════════════════════ */
+
+.graveyard {
+  min-height: 30px;
+  padding: 4px 10px 6px;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  margin-top: 4px;
+}
+
+.graveyard--p1,
+.graveyard--p2 {
+  justify-content: flex-start;
+}
+
+.graveyard__units {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+/* Pièce éliminée : petite, grisée, désactivée */
+.graveyard-piece {
+  width: 26px !important;
+  height: 26px !important;
+  filter: grayscale(1) brightness(0.45) !important;
+  opacity: 0.70;
+  box-shadow: none !important;
+  animation: none !important;
+  pointer-events: none;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Croix rouge en superposition */
+.graveyard-piece::after {
+  content: '✕';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.55rem;
+  font-weight: 900;
+  color: rgba(255, 80, 80, 0.85);
+  z-index: 10;
+  text-shadow: 0 0 4px rgba(0,0,0,0.8);
+}
+
+
+/* ═══════════════════════════════════════════════════
+   BROUILLARD DE GUERRE
+═══════════════════════════════════════════════════ */
+
+.cell--fog {
+  background: rgb(5, 7, 16) !important;
+  border-color: rgba(255, 255, 255, 0.025) !important;
+  cursor: default !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Voile animé */
+.cell--fog::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  background:
+    radial-gradient(ellipse at 35% 40%, rgba(18, 28, 72, 0.55) 0%, transparent 65%),
+    radial-gradient(ellipse at 68% 62%, rgba(10, 16, 44, 0.45) 0%, transparent 55%),
+    rgba(5, 7, 18, 0.88);
+  animation: fogBreath 3.6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 4;
+}
+
+@keyframes fogBreath {
+  0%, 100% { opacity: 0.80; }
+  50%       { opacity: 1.00; }
+}
+
+/* Icône brouillard discret au centre */
+.cell--fog::before {
+  content: '?';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.07);
+  z-index: 5;
+  pointer-events: none;
+  letter-spacing: 0;
+}
+
+/* Badge HUD brouillard actif */
+.fog-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(18, 28, 72, 0.70);
+  border: 1px solid rgba(100, 140, 255, 0.25);
+  font-size: var(--fs-xs);
+  color: rgba(130, 170, 255, 0.85);
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+}

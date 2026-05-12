@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Conquête des Territoires</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Rajdhani:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/board.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+  <!-- ── Splash screen ──────────────────────────── -->
+  <div id="splash-screen" class="splash">
+    <div class="splash__content">
+      <div class="splash__emblem" aria-hidden="true">
+        <svg class="splash__emblem-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 4 L58 18 L58 40 Q58 58 32 62 Q6 58 6 40 L6 18 Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="none" opacity="0.7"/>
+          <path d="M18 14 L46 50 M46 14 L18 50" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <path d="M24 20 L20 14 M24 20 L30 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M40 44 L44 50 M40 44 L34 50" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="4" fill="currentColor"/>
+        </svg>
+      </div>
+      <h1 class="splash__title">Conquête des Territoires</h1>
+      <p class="splash__subtitle">Stratégie · Tactique · Domination</p>
+      <div class="splash__loader" role="progressbar" aria-label="Chargement en cours">
+        <div class="splash__loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Application principale ─────────────────── -->
+  <div id="app" class="app" hidden>
+
+    <!-- ── Menu principal ─────────────────────── -->
+    <section id="menu-screen" class="screen screen--menu">
+      <div class="menu">
+
+        <!-- Crochets de coin décoratifs -->
+        <span class="menu__corner menu__corner--tl" aria-hidden="true"></span>
+        <span class="menu__corner menu__corner--tr" aria-hidden="true"></span>
+        <span class="menu__corner menu__corner--bl" aria-hidden="true"></span>
+        <span class="menu__corner menu__corner--br" aria-hidden="true"></span>
+
+        <header class="menu__header">
+          <p class="menu__eyebrow">Jeu de stratégie au tour par tour</p>
+
+          <div class="menu__emblem" aria-hidden="true">
+            <svg class="menu__emblem-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 4 L58 18 L58 40 Q58 58 32 62 Q6 58 6 40 L6 18 Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="none" opacity="0.7"/>
+              <path d="M18 14 L46 50 M46 14 L18 50" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <path d="M24 20 L20 14 M24 20 L30 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M40 44 L44 50 M40 44 L34 50" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="32" cy="32" r="4" fill="currentColor"/>
+            </svg>
+          </div>
+
+          <h1 class="menu__title">Conquête des Territoires</h1>
+
+          <div class="menu__title-divider" aria-hidden="true">
+            <span class="menu__title-divider-diamond"></span>
+          </div>
+
+          <p class="menu__tagline">Forge ton empire, conquiers les terres</p>
+        </header>
+
+        <div class="menu__body">
+
+          <div class="menu__section">
+            <h2 class="menu__section-title">Mode de jeu</h2>
+            <div class="mode-options">
+              <button class="mode-btn mode-btn--active" data-mode="vs-ai" type="button">
+                <span class="mode-btn__icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+                    <!-- antenne -->
+                    <line x1="20" y1="4" x2="20" y2="10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="20" cy="3.5" r="1.8" fill="currentColor"/>
+                    <!-- tête -->
+                    <rect x="9" y="10" width="22" height="16" rx="5" stroke="currentColor" stroke-width="1.8" fill="none"/>
+                    <!-- yeux -->
+                    <rect x="13" y="15" width="5" height="4" rx="1.5" fill="currentColor" opacity="0.9"/>
+                    <rect x="22" y="15" width="5" height="4" rx="1.5" fill="currentColor" opacity="0.9"/>
+                    <!-- bouche -->
+                    <line x1="14" y1="21" x2="16" y2="21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <line x1="19" y1="21" x2="21" y2="21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <line x1="24" y1="21" x2="26" y2="21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <!-- corps -->
+                    <path d="M14 26 L12 32 L28 32 L26 26" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+                    <!-- épaules -->
+                    <line x1="9" y1="28" x2="12" y2="28" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="28" y1="28" x2="31" y2="28" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <!-- circuit -->
+                    <circle cx="20" cy="29.5" r="1.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+                  </svg>
+                </span>
+                <span class="mode-btn__label">Joueur vs PC</span>
+                <span class="mode-btn__desc">Adversaire contrôlé par l'intelligence artificielle</span>
+              </button>
+              <button class="mode-btn" data-mode="vs-player" type="button">
+                <span class="mode-btn__icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+                    <!-- joueur gauche -->
+                    <circle cx="13" cy="11" r="4.5" stroke="currentColor" stroke-width="1.8" fill="none"/>
+                    <path d="M5 30 C5 23 8 20 13 20 C15.5 20 17.5 21 19 22.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                    <!-- joueur droit -->
+                    <circle cx="27" cy="11" r="4.5" stroke="currentColor" stroke-width="1.8" fill="none"/>
+                    <path d="M35 30 C35 23 32 20 27 20 C24.5 20 22.5 21 21 22.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                    <!-- épées croisées au centre -->
+                    <line x1="17" y1="27" x2="23" y2="33" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <line x1="23" y1="27" x2="17" y2="33" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <circle cx="20" cy="30" r="1.8" fill="rgba(212,184,106,0.6)"/>
+                  </svg>
+                </span>
+                <span class="mode-btn__label">Joueur vs Joueur</span>
+                <span class="mode-btn__desc">Mode local à deux joueurs sur le même écran</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="menu__section" id="ai-difficulty-section">
+            <h2 class="menu__section-title">Difficulté IA</h2>
+            <div class="difficulty-options">
+              <button class="difficulty-btn" data-difficulty="easy" type="button">
+                <span class="difficulty-btn__label">Facile</span>
+                <span class="difficulty-btn__desc">IA aléatoire, moins agressive</span>
+              </button>
+              <button class="difficulty-btn difficulty-btn--active" data-difficulty="normal" type="button">
+                <span class="difficulty-btn__label">Normal</span>
+                <span class="difficulty-btn__desc">IA stratégique — attaque, capture, avance</span>
+              </button>
+              <button class="difficulty-btn" data-difficulty="hard" type="button">
+                <span class="difficulty-btn__label">Difficile</span>
+                <span class="difficulty-btn__desc">IA agressive — rush centre, élimine en priorité</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="menu__section menu__section--options">
+            <h2 class="menu__section-title">Options</h2>
+            <label class="toggle-option" for="fog-toggle">
+              <input type="checkbox" id="fog-toggle" class="toggle-option__input">
+              <span class="toggle-option__track" aria-hidden="true">
+                <span class="toggle-option__thumb"></span>
+              </span>
+              <span class="toggle-option__text">
+                <span class="toggle-option__label">Brouillard de guerre</span>
+                <span class="toggle-option__desc">Visibilité limitée à 2 cases autour de chaque unité</span>
+              </span>
+            </label>
+
+          </div>
+
+          <div class="menu__actions">
+            <button id="btn-start" class="btn btn--primary btn--large" type="button">
+              Nouvelle partie
+            </button>
+          </div>
+
+        </div>
+
+        <footer class="menu__footer">
+          <button id="btn-resume" class="btn btn--link" type="button" hidden>
+            Reprendre la partie
+          </button>
+          <button id="btn-rules" class="btn btn--link" type="button">
+            Règles du jeu
+          </button>
+          <button id="btn-history" class="btn btn--link" type="button">
+            Historique
+          </button>
+        </footer>
+
+      </div>
+    </section>
+
+    <!-- ── Écran de jeu ─────────────────────────── -->
+    <section id="game-screen" class="screen screen--game" hidden>
+      <div class="game-layout">
+
+        <!-- Panneau gauche : joueurs et tour -->
+        <aside class="hud hud--left" aria-label="Informations des joueurs">
+
+          <div class="player-card player-card--one" id="player-card-one">
+            <div class="player-card__banner"></div>
+            <div class="player-card__info">
+              <span class="player-card__role">Joueur 1</span>
+              <span class="player-card__name" id="player-one-name">—</span>
+            </div>
+            <div class="player-card__stats">
+              <div class="stat">
+                <span class="stat__value" id="p1-territories">0</span>
+                <span class="stat__label">Territoires</span>
+              </div>
+              <div class="stat">
+                <span class="stat__value" id="p1-units">0</span>
+                <span class="stat__label">Unités</span>
+              </div>
+            </div>
+            <div class="graveyard graveyard--p1" id="graveyard-p1" aria-label="Unités du Joueur 1 éliminées">
+              <div class="graveyard__units" id="graveyard-p1-units"></div>
+            </div>
+          </div>
+
+          <div class="turn-info">
+            <div class="turn-info__header">
+              <span class="hud-chip hud-chip--accent">Commandement tactique</span>
+            </div>
+            <div class="turn-display">
+              <span class="turn-display__label">Tour</span>
+              <span class="turn-display__value" id="turn-counter">1</span>
+            </div>
+            <div class="active-player">
+              <span class="active-player__label">Au tour de</span>
+              <strong class="active-player__name" id="active-player-name">—</strong>
+            </div>
+
+            <div class="turn-info__grid">
+              <div class="game-meta">
+                <span class="game-meta__label">Phase</span>
+                <strong class="game-meta__value" id="phase-name">—</strong>
+              </div>
+              <div class="game-meta">
+                <span class="game-meta__label">Mode</span>
+                <strong class="game-meta__value" id="mode-name">—</strong>
+              </div>
+              <div class="game-meta game-meta--timer" id="timer-meta">
+                <span class="game-meta__label">Chrono</span>
+                <strong class="game-meta__value" id="turn-timer">20s</strong>
+                <div class="timer-bar" id="timer-bar">
+                  <div class="timer-bar__fill" id="timer-bar-fill"></div>
+                </div>
+              </div>
+              <div class="game-meta game-meta--wide">
+                <span class="game-meta__label">Unité sélectionnée</span>
+                <strong class="game-meta__value" id="selected-unit-name">—</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="player-card player-card--two" id="player-card-two">
+            <div class="player-card__banner"></div>
+            <div class="player-card__info">
+              <span class="player-card__role">Joueur 2</span>
+              <span class="player-card__name" id="player-two-name">—</span>
+            </div>
+            <div class="player-card__stats">
+              <div class="stat">
+                <span class="stat__value" id="p2-territories">0</span>
+                <span class="stat__label">Territoires</span>
+              </div>
+              <div class="stat">
+                <span class="stat__value" id="p2-units">0</span>
+                <span class="stat__label">Unités</span>
+              </div>
+            </div>
+            <div class="graveyard graveyard--p2" id="graveyard-p2" aria-label="Unités du Joueur 2 éliminées">
+              <div class="graveyard__units" id="graveyard-p2-units"></div>
+            </div>
+          </div>
+
+        </aside>
+
+        <!-- Zone centrale : plateau -->
+        <main class="board-area" aria-label="Plateau de jeu">
+          <div class="board-shell">
+
+            <!-- Crochets de coin décoratifs -->
+            <span class="board-shell__corner board-shell__corner--tl" aria-hidden="true"></span>
+            <span class="board-shell__corner board-shell__corner--tr" aria-hidden="true"></span>
+            <span class="board-shell__corner board-shell__corner--bl" aria-hidden="true"></span>
+            <span class="board-shell__corner board-shell__corner--br" aria-hidden="true"></span>
+
+            <div class="board-shell__header">
+              <div>
+                <p class="board-shell__eyebrow">Théâtre d'opérations</p>
+                <h2 class="board-shell__title">Carte tactique</h2>
+              </div>
+              <div class="board-shell__legend" aria-hidden="true">
+                <span class="board-shell__legend-dot board-shell__legend-dot--move"></span>
+                <span>Déplacement</span>
+                <span class="board-shell__legend-dot board-shell__legend-dot--attack"></span>
+                <span>Attaque</span>
+                <span class="board-shell__legend-dot board-shell__legend-dot--bonus-atk"></span>
+                <span>+ATK</span>
+                <span class="board-shell__legend-dot board-shell__legend-dot--bonus-def"></span>
+                <span>+DEF</span>
+                <span class="board-shell__legend-dot board-shell__legend-dot--trap"></span>
+                <span>Piège</span>
+              </div>
+            </div>
+
+            <div class="board-scene">
+              <div class="board-coords-top">
+                <div class="board-coords__corner"></div>
+                <div class="board-coords__cols" id="board-labels-cols"></div>
+              </div>
+              <div class="board-body">
+                <div class="board-coords__rows" id="board-labels-rows"></div>
+                <div
+                  id="game-board"
+                  class="board"
+                  role="grid"
+                  aria-label="Plateau 8x8"
+                ></div>
+              </div>
+            </div>
+
+            <div class="board-shell__footer">
+              <span class="board-shell__footer-item">Cases ornementées : territoire contrôlé</span>
+              <span class="board-shell__footer-item">Jetons colorés : unités en présence</span>
+            </div>
+          </div>
+        </main>
+
+        <!-- Panneau droit : actions et journal -->
+        <aside class="hud hud--right" aria-label="Actions et journal">
+
+          <div class="system-controls" aria-label="Contrôles de session">
+            <button id="btn-settings" class="btn-settings" type="button" aria-label="Paramètres et pause">
+              <svg class="btn-settings__icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" aria-hidden="true">
+                <rect x="3" y="5" width="14" height="1.8" rx="0.9" fill="currentColor"/>
+                <rect x="3" y="9.1" width="14" height="1.8" rx="0.9" fill="currentColor"/>
+                <rect x="3" y="13.2" width="14" height="1.8" rx="0.9" fill="currentColor"/>
+                <circle cx="7.5" cy="5.9" r="2.1" fill="var(--color-bg-card)" stroke="currentColor" stroke-width="1.4"/>
+                <circle cx="13.5" cy="10" r="2.1" fill="var(--color-bg-card)" stroke="currentColor" stroke-width="1.4"/>
+                <circle cx="7.5" cy="14.1" r="2.1" fill="var(--color-bg-card)" stroke="currentColor" stroke-width="1.4"/>
+              </svg>
+              <span class="btn-settings__label">Paramètres</span>
+            </button>
+          </div>
+
+          <div id="placement-reserve" class="placement-reserve" hidden>
+            <h3 class="panel__title">Réserve d'unités</h3>
+            <p class="placement-reserve__player" id="reserve-player-name">—</p>
+            <div class="placement-reserve__units" id="reserve-units"></div>
+            <p class="placement-reserve__progress" id="reserve-progress" aria-live="polite">0 / 5 placées</p>
+            <p class="placement-reserve__hint">Glissez une unité sur le plateau, ou cliquez pour la sélectionner puis cliquez une case.</p>
+          </div>
+
+          <div class="actions-panel">
+            <h3 class="panel__title">Actions</h3>
+            <div id="unit-picker" class="unit-picker" hidden>
+              <p class="unit-picker__label">Choisir une unité</p>
+              <div class="unit-picker__options" id="unit-picker-options"></div>
+            </div>
+            <div id="unit-card" class="unit-card" hidden>
+              <div class="unit-card__header">
+                <span class="unit-card__glyph" id="unit-card-glyph" aria-hidden="true"></span>
+                <strong class="unit-card__name" id="unit-card-name"></strong>
+              </div>
+              <div class="unit-card__stats">
+                <span class="unit-card__stat">Force <strong id="unit-card-strength"></strong></span>
+                <span class="unit-card__stat">Mvt <strong id="unit-card-move"></strong></span>
+              </div>
+              <p class="unit-card__ability" id="unit-card-ability"></p>
+              <p class="unit-card__tip" id="unit-card-tip"></p>
+            </div>
+            <p class="actions-panel__hint" id="actions-hint">
+              Sélectionnez une de vos unités pour débloquer les actions.
+            </p>
+            <ul class="actions-list" id="actions-list" role="list">
+              <li>
+                <button class="action-btn" data-action="move" type="button" disabled
+                  data-tooltip="Déplacer l'unité sélectionnée vers une case verte">
+                  <span class="action-btn__icon" aria-hidden="true">⇒</span>
+                  Déplacer
+                </button>
+              </li>
+              <li>
+                <button class="action-btn" data-action="attack" type="button" disabled
+                  data-tooltip="Attaquer une unité ennemie adjacente en rouge">
+                  <span class="action-btn__icon" aria-hidden="true">⚔</span>
+                  Attaquer
+                </button>
+              </li>
+              <li>
+                <button class="action-btn" data-action="defend" id="btn-defend" type="button" disabled
+                  data-tooltip="Toutes unités : +1 DEF jusqu'au prochain combat (consume le tour)">
+                  <span class="action-btn__icon" aria-hidden="true">🛡</span>
+                  Défendre
+                </button>
+              </li>
+              <li>
+                <button
+                  class="action-btn action-btn--end-turn"
+                  data-action="end-turn"
+                  id="btn-end-turn"
+                  type="button"
+                  data-tooltip="Passer la main à l'adversaire"
+                >
+                  <span class="action-btn__icon" aria-hidden="true">▶</span>
+                  Fin du tour
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="log-panel">
+            <h3 class="panel__title">Journal de partie</h3>
+            <div
+              class="log"
+              id="game-log"
+              role="log"
+              aria-live="polite"
+              aria-atomic="false"
+            ></div>
+          </div>
+
+          <div id="onboarding-panel" class="onboarding" hidden>
+            <button class="onboarding__dismiss" id="btn-dismiss-onboarding" type="button" aria-label="Fermer l'aide">✕</button>
+            <p class="onboarding__title">Démarrage rapide</p>
+            <ol class="onboarding__steps">
+              <li>Placez vos unités dans votre zone de départ (lignes colorées).</li>
+              <li>En phase de jeu, cliquez sur une de vos unités pour la sélectionner.</li>
+              <li>Contrôlez 33 cases ou éliminez toutes les unités adverses pour gagner.</li>
+            </ol>
+          </div>
+
+        </aside>
+      </div>
+
+      <div id="turn-banner" class="turn-banner" aria-live="polite" hidden>
+        <span class="turn-banner__label" id="turn-banner-label">Tour</span>
+      </div>
+
+      <div id="event-banner" class="event-banner" aria-live="polite" hidden>
+        <span class="event-banner__icon" aria-hidden="true">⚡</span>
+        <div class="event-banner__body">
+          <strong class="event-banner__name" id="event-banner-name"></strong>
+          <span class="event-banner__desc" id="event-banner-desc"></span>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- #app -->
+
+  <div
+    id="initiative-modal"
+    class="modal modal--initiative"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="initiative-title"
+    hidden
+  >
+    <div class="modal__backdrop"></div>
+    <div class="modal__content modal__content--initiative">
+      <div class="modal__header">
+        <h2 id="initiative-title" class="modal__title">Lancer de dé initial</h2>
+      </div>
+      <div class="modal__body">
+        <p class="initiative-modal__intro">Le plus grand lancer commence la phase de placement.</p>
+
+        <div class="initiative-roll">
+          <article class="initiative-card initiative-card--one" id="initiative-card-p1">
+            <span class="initiative-card__label">Joueur 1</span>
+            <div class="initiative-die" id="initiative-die-p1" aria-label="Dé du joueur 1">—</div>
+          </article>
+
+          <article class="initiative-card initiative-card--two" id="initiative-card-p2">
+            <span class="initiative-card__label">Joueur 2</span>
+            <div class="initiative-die" id="initiative-die-p2" aria-label="Dé du joueur 2">—</div>
+          </article>
+        </div>
+
+        <p class="initiative-modal__message" id="initiative-message">
+          Lancez les dés pour déterminer qui commence.
+        </p>
+
+        <div class="modal-actions">
+          <button id="btn-roll-initiative" class="btn btn--primary" type="button">
+            Lancer les dés
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Modale : choix d'armée ─────────────────── -->
+  <div
+    id="army-modal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="army-modal-title"
+    hidden
+  >
+    <div class="modal__backdrop"></div>
+    <div class="modal__content modal__content--army">
+      <div class="modal__header">
+        <button id="btn-cancel-army" class="modal__back" type="button" aria-label="Retour">
+          <svg viewBox="0 0 24 24" fill="none" width="18" height="18" aria-hidden="true">
+            <path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <h2 id="army-modal-title" class="modal__title">Préparer l'armée</h2>
+      </div>
+      <div class="modal__body army-modal__body">
+
+        <p id="army-player-label" class="army-player-label"></p>
+
+        <div class="army-name-input">
+          <label class="army-name-input__label" for="army-player-name">Votre prénom</label>
+          <input type="text" id="army-player-name" class="army-name-input__field"
+                 placeholder="Ex. Alice" maxlength="20" autocomplete="off" spellcheck="false">
+        </div>
+
+        <button id="btn-confirm-army" class="army-counter" aria-live="polite" type="button" disabled>
+          <span>Unités choisies&nbsp;:</span>
+          <span><strong id="army-count">0</strong> / 5</span>
+        </button>
+
+        <!-- Les cartes sont générées dynamiquement par main.js -->
+        <div class="army-cards" id="army-cards" role="group" aria-label="Choisir les unités"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Modale règles / confirmation / victoire ── -->
+  <div
+    id="rules-modal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    tabindex="-1"
+    hidden
+  >
+    <div class="modal__backdrop" id="modal-backdrop"></div>
+    <div class="modal__content">
+      <div class="modal__header">
+        <h2 id="modal-title" class="modal__title">Règles du jeu</h2>
+        <button class="modal__close" id="btn-close-modal" type="button" aria-label="Fermer la modale">
+          ✕
+        </button>
+      </div>
+      <div class="modal__body">
+
+        <section class="rules-section">
+          <h3>Objectif</h3>
+          <p>
+            Contrôler la majorité des territoires du plateau en déployant et en manœuvrant
+            vos unités stratégiquement. Deux chemins vers la victoire : la domination
+            territoriale ou l'élimination totale.
+          </p>
+        </section>
+
+        <section class="rules-section">
+          <h3>Composer son armée</h3>
+          <p>Avant chaque partie, chaque joueur choisit librement <strong>5 unités</strong>
+             parmi les trois types disponibles. Toutes les combinaisons sont autorisées.</p>
+          <div class="rules-unit-table">
+            <div class="rules-unit-row">
+              <div class="unit-piece unit-piece--soldier unit-piece--player-one rules-unit-piece" data-type="soldier" aria-hidden="true">
+                <span class="unit-piece__frame"></span>
+                <span class="unit-piece__icon"></span>
+                <span class="unit-piece__glyph">S</span>
+              </div>
+              <div class="rules-unit-info">
+                <strong class="rules-unit-name">Soldat</strong>
+                <span class="rules-unit-stats">Force 2 · Portée 1 case</span>
+                <span class="rules-unit-desc">Polyvalent, idéal pour tenir et sécuriser le terrain.</span>
+              </div>
+            </div>
+            <div class="rules-unit-row">
+              <div class="unit-piece unit-piece--cavalry unit-piece--player-one rules-unit-piece" data-type="cavalry" aria-hidden="true">
+                <span class="unit-piece__frame"></span>
+                <span class="unit-piece__icon"></span>
+                <span class="unit-piece__glyph">C</span>
+              </div>
+              <div class="rules-unit-info">
+                <strong class="rules-unit-name">Cavalier</strong>
+                <span class="rules-unit-stats">Force 1 · Portée 1 à 2 cases en ligne droite</span>
+                <span class="rules-unit-desc">Rapide, parfait pour capturer des territoires en profondeur.</span>
+              </div>
+            </div>
+            <div class="rules-unit-row">
+              <div class="unit-piece unit-piece--tank unit-piece--player-one rules-unit-piece" data-type="tank" aria-hidden="true">
+                <span class="unit-piece__frame"></span>
+                <span class="unit-piece__icon"></span>
+                <span class="unit-piece__glyph">T</span>
+              </div>
+              <div class="rules-unit-info">
+                <strong class="rules-unit-name">Tank</strong>
+                <span class="rules-unit-stats">Force 3 · Portée 1 case</span>
+                <span class="rules-unit-desc">Très résistant — force de frappe maximale en première ligne.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="rules-section">
+          <h3>Déroulement d'un tour</h3>
+          <ol class="rules-steps">
+            <li><strong>Placement</strong> — Déposez vos unités dans votre zone de départ (lignes 1-2 ou 7-8).</li>
+            <li><strong>Sélection</strong> — Cliquez sur une de vos unités pour la sélectionner.</li>
+            <li><strong>Déplacement</strong> — Cliquez sur une case verte pour avancer et capturer ce territoire.</li>
+            <li><strong>Attaque</strong> — Cliquez sur une case rouge pour attaquer l'unité ennemie adjacente.</li>
+            <li>Après toute action valide, le tour passe automatiquement à l'adversaire.</li>
+          </ol>
+        </section>
+
+        <section class="rules-section">
+          <h3>Résolution des combats</h3>
+          <p>
+            Chaque camp lance un dé (1–6) auquel s'ajoute la force de l'unité.
+            Le score le plus élevé gagne. En cas d'égalité, le <strong>défenseur</strong> remporte l'échange.
+            L'unité perdante est éliminée définitivement.
+          </p>
+        </section>
+
+        <section class="rules-section">
+          <h3>Conditions de victoire</h3>
+          <p>
+            La partie se termine dès qu'un joueur remplit l'une des conditions suivantes :
+          </p>
+          <ul class="rules-victory-list">
+            <li><strong>Domination territoriale</strong> — contrôler au moins <strong>33 des 64 cases</strong> du plateau.</li>
+            <li><strong>Élimination totale</strong> — détruire toutes les unités adverses.</li>
+          </ul>
+        </section>
+
+        <section class="rules-section">
+          <h3>Cases spéciales</h3>
+          <div class="rules-unit-table">
+            <div class="rules-unit-row">
+              <div class="rules-cell-dot rules-cell-dot--bonus-atk" aria-hidden="true"></div>
+              <div class="rules-unit-info">
+                <strong class="rules-unit-name">Bonus ATK</strong>
+                <span class="rules-unit-desc">Capturer cette case octroie +1 ATK au prochain combat.</span>
+              </div>
+            </div>
+            <div class="rules-unit-row">
+              <div class="rules-cell-dot rules-cell-dot--bonus-def" aria-hidden="true"></div>
+              <div class="rules-unit-info">
+                <strong class="rules-unit-name">Bonus DEF</strong>
+                <span class="rules-unit-desc">Se défendre sur cette case octroie +1 DEF au combat.</span>
+              </div>
+            </div>
+            <div class="rules-unit-row">
+              <div class="rules-cell-dot rules-cell-dot--trap" aria-hidden="true"></div>
+              <div class="rules-unit-info">
+                <strong class="rules-unit-name">Piège</strong>
+                <span class="rules-unit-desc">Entrer sur cette case inflige -1 ATK au prochain combat.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="rules-section">
+          <h3>Actions spéciales des unités</h3>
+          <div class="rules-unit-table">
+            <div class="rules-unit-row">
+              <div class="unit-piece unit-piece--soldier unit-piece--player-one rules-unit-piece" data-type="soldier" aria-hidden="true">
+                <span class="unit-piece__frame"></span>
+                <span class="unit-piece__icon"></span>
+                <span class="unit-piece__glyph">S</span>
+              </div>
+              <div class="rules-unit-info">
+                <strong class="rules-unit-name">Vétéran (Soldat)</strong>
+                <span class="rules-unit-desc">+1 Force permanent après la première victoire au combat.</span>
+              </div>
+            </div>
+            <div class="rules-unit-row">
+              <div class="unit-piece unit-piece--cavalry unit-piece--player-one rules-unit-piece" data-type="cavalry" aria-hidden="true">
+                <span class="unit-piece__frame"></span>
+                <span class="unit-piece__icon"></span>
+                <span class="unit-piece__glyph">C</span>
+              </div>
+              <div class="rules-unit-info">
+                <strong class="rules-unit-name">Charge (Cavalier)</strong>
+                <span class="rules-unit-desc">Un déplacement de 2 cases active +1 ATK au prochain combat.</span>
+              </div>
+            </div>
+            <div class="rules-unit-row">
+              <div class="unit-piece unit-piece--tank unit-piece--player-one rules-unit-piece" data-type="tank" aria-hidden="true">
+                <span class="unit-piece__frame"></span>
+                <span class="unit-piece__icon"></span>
+                <span class="unit-piece__glyph">T</span>
+              </div>
+              <div class="rules-unit-info">
+                <strong class="rules-unit-name">Assaut lourd (Tank)</strong>
+                <span class="rules-unit-desc">Tous les 3 déplacements, le Tank obtient +1 ATK au prochain combat.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="rules-section rules-section--tip">
+          <p>
+            <strong>Astuce :</strong> le Cavalier est parfait pour des captures rapides en profondeur.
+            Le Tank absorbe les coups en première ligne pendant que les Soldats sécurisent le terrain conquis.
+          </p>
+        </section>
+
+      </div>
+    </div>
+  </div><!-- #rules-modal -->
+
+  <!-- ── Modale victoire ───────────────────────────── -->
+  <div id="victory-modal" class="modal modal--victory" role="dialog" aria-modal="true"
+       aria-labelledby="vm-winner-name" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="victory-confetti" aria-hidden="true"></div>
+
+    <div class="victory-modal__content">
+
+      <button id="btn-vm-menu" class="victory-modal__back" type="button" aria-label="Retour au menu">
+        <svg viewBox="0 0 24 24" fill="none" width="18" height="18" aria-hidden="true">
+          <path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <button id="btn-vm-close" class="victory-modal__close" type="button" aria-label="Fermer">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="4" x2="16" y2="16"/><line x1="16" y1="4" x2="4" y2="16"/>
+        </svg>
+      </button>
+
+      <header class="victory-modal__header">
+        <div class="victory-modal__trophy" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+            <path d="M20 8 H44 V30 C44 42 32 48 32 48 C32 48 20 42 20 30 Z" stroke="currentColor" stroke-width="2.2" fill="none"/>
+            <path d="M20 12 H10 C10 12 8 26 20 28" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M44 12 H54 C54 12 56 26 44 28" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <line x1="32" y1="48" x2="32" y2="54" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="22" y="54" width="20" height="4" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
+            <path d="M28 24 L32 18 L36 24 L42 25 L38 29 L39 35 L32 32 L25 35 L26 29 L22 25 Z" fill="currentColor" opacity="0.80"/>
+          </svg>
+        </div>
+        <h2 class="victory-modal__title">
+          <span class="victory-modal__title-label">Victoire</span>
+          <span class="victory-modal__winner" id="vm-winner-name">—</span>
+        </h2>
+        <p class="victory-modal__condition" id="vm-condition">—</p>
+      </header>
+
+      <!-- Barres de territoire -->
+      <div class="vm-bars">
+        <div class="vm-bars__row">
+          <span class="vm-bars__name" id="vm-p1-name">J1</span>
+          <div class="vm-bars__track">
+            <div class="vm-bars__fill vm-bars__fill--one" id="vm-p1-bar"></div>
+          </div>
+          <span class="vm-bars__val" id="vm-p1-territories">0</span>
+        </div>
+        <div class="vm-bars__row">
+          <span class="vm-bars__name" id="vm-p2-name">J2</span>
+          <div class="vm-bars__track">
+            <div class="vm-bars__fill vm-bars__fill--two" id="vm-p2-bar"></div>
+          </div>
+          <span class="vm-bars__val" id="vm-p2-territories">0</span>
+        </div>
+        <p class="vm-bars__legend">Territoires / 64 cases</p>
+      </div>
+
+      <!-- Stats chiffrées -->
+      <div class="vm-stats">
+        <div class="vm-stat">
+          <span class="vm-stat__val" id="vm-turns">0</span>
+          <span class="vm-stat__label">Tours</span>
+        </div>
+        <div class="vm-stat">
+          <span class="vm-stat__val" id="vm-combats">0</span>
+          <span class="vm-stat__label">Combats</span>
+        </div>
+        <div class="vm-stat">
+          <span class="vm-stat__val" id="vm-survivors">0</span>
+          <span class="vm-stat__label">Survivants</span>
+        </div>
+        <div class="vm-stat">
+          <span class="vm-stat__val" id="vm-casualties">0</span>
+          <span class="vm-stat__label">Éliminés</span>
+        </div>
+      </div>
+
+      <!-- MVP -->
+      <div class="vm-mvp" id="vm-mvp" hidden>
+        <span class="vm-mvp__badge">MVP</span>
+        <div class="unit-piece vm-mvp__piece" data-type="soldier" aria-hidden="true">
+          <span class="unit-piece__frame"></span>
+          <span class="unit-piece__icon"></span>
+          <span class="unit-piece__glyph">S</span>
+        </div>
+        <div class="vm-mvp__info">
+          <span class="vm-mvp__label">—</span>
+          <span class="vm-mvp__kills">—</span>
+        </div>
+      </div>
+
+      <!-- Pertes -->
+      <div class="vm-fallen">
+        <div class="vm-fallen__col">
+          <span class="vm-fallen__title" id="vm-fallen-1-title">Pertes J1</span>
+          <div class="vm-fallen__units" id="vm-fallen-1"></div>
+        </div>
+        <div class="vm-fallen__col">
+          <span class="vm-fallen__title" id="vm-fallen-2-title">Pertes J2</span>
+          <div class="vm-fallen__units" id="vm-fallen-2"></div>
+        </div>
+      </div>
+
+      <!-- Boutons -->
+      <div class="victory-modal__actions">
+        <button id="btn-vm-replay" class="btn btn--primary btn--large" type="button">▶ Rejouer</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Modale combat cinématique ─────────────────── -->
+  <div
+    id="combat-modal"
+    class="modal modal--combat"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="combat-modal-title"
+    hidden
+  >
+    <div class="modal__backdrop"></div>
+    <div class="combat-modal__content">
+
+      <header class="combat-modal__header">
+        <h2 id="combat-modal-title" class="combat-modal__title">
+          <span class="combat-modal__title-sword" aria-hidden="true">⚔</span>
+          Combat
+          <span class="combat-modal__title-sword" aria-hidden="true">⚔</span>
+        </h2>
+      </header>
+
+      <div class="combat-modal__arena">
+
+        <!-- Attaquant -->
+        <div class="combat-side" id="combat-side-atk">
+          <span class="combat-side__role">Attaquant</span>
+          <span class="combat-side__player" id="combat-atk-player">—</span>
+          <div class="unit-piece combat-unit-piece" id="combat-atk-piece" data-type="soldier" aria-hidden="true">
+            <span class="unit-piece__frame"></span>
+            <span class="unit-piece__icon"></span>
+            <span class="unit-piece__glyph">S</span>
+          </div>
+          <span class="combat-side__unit-label" id="combat-atk-label">—</span>
+          <div class="combat-die" id="combat-atk-die" aria-label="Dé attaquant">?</div>
+          <div class="combat-score" id="combat-atk-score">
+            <span class="combat-score__line">
+              Dé&nbsp;<strong id="combat-atk-die-val">—</strong>
+              &nbsp;+&nbsp;Force&nbsp;<strong id="combat-atk-strength">—</strong>
+              <span id="combat-atk-bonus" class="combat-score__bonus"></span>
+            </span>
+            <span class="combat-score__total" id="combat-atk-total">—</span>
+          </div>
+        </div>
+
+        <!-- VS -->
+        <div class="combat-modal__vs" aria-hidden="true">
+          <span class="combat-modal__vs-label">VS</span>
+        </div>
+
+        <!-- Défenseur -->
+        <div class="combat-side" id="combat-side-def">
+          <span class="combat-side__role">Défenseur</span>
+          <span class="combat-side__player" id="combat-def-player">—</span>
+          <div class="unit-piece combat-unit-piece" id="combat-def-piece" data-type="soldier" aria-hidden="true">
+            <span class="unit-piece__frame"></span>
+            <span class="unit-piece__icon"></span>
+            <span class="unit-piece__glyph">S</span>
+          </div>
+          <span class="combat-side__unit-label" id="combat-def-label">—</span>
+          <div class="combat-die" id="combat-def-die" aria-label="Dé défenseur">?</div>
+          <div class="combat-score" id="combat-def-score">
+            <span class="combat-score__line">
+              Dé&nbsp;<strong id="combat-def-die-val">—</strong>
+              &nbsp;+&nbsp;Force&nbsp;<strong id="combat-def-strength">—</strong>
+              <span id="combat-def-bonus" class="combat-score__bonus"></span>
+            </span>
+            <span class="combat-score__total" id="combat-def-total">—</span>
+          </div>
+        </div>
+
+      </div><!-- .combat-modal__arena -->
+
+      <div class="combat-modal__result" id="combat-modal-result" hidden>
+        <span id="combat-result-text" class="combat-result__text"></span>
+      </div>
+
+      <div class="combat-modal__footer">
+        <button id="btn-combat-continue" class="btn btn--primary" type="button" disabled>
+          Continuer →
+        </button>
+      </div>
+
+    </div><!-- .combat-modal__content -->
+  </div>
+
+  <!-- ── Modale Historique des parties ───────────────── -->
+  <div id="history-modal" class="modal" role="dialog" aria-modal="true"
+       aria-labelledby="history-modal-title" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__content">
+      <div class="modal__header">
+        <h2 class="modal__title" id="history-modal-title">Historique des parties</h2>
+        <button class="modal__close" id="btn-history-close" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <div class="modal__body" id="history-modal-body">
+        <!-- rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Modale paramètres / pause ──────────────────── -->
+  <div id="settings-modal" class="modal modal--settings" role="dialog" aria-modal="true"
+       aria-labelledby="settings-modal-title" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="settings-panel">
+
+      <header class="settings-panel__header">
+        <svg class="settings-panel__pause-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22" aria-hidden="true">
+          <rect x="6" y="4" width="4" height="16" rx="1.5" fill="currentColor"/>
+          <rect x="14" y="4" width="4" height="16" rx="1.5" fill="currentColor"/>
+        </svg>
+        <h2 class="settings-panel__title" id="settings-modal-title">Pause</h2>
+        <button class="settings-panel__close" id="btn-sm-close" type="button" aria-label="Fermer">✕</button>
+      </header>
+
+      <div class="settings-panel__body">
+
+        <button id="btn-sm-resume" class="btn btn--primary btn--large settings-panel__resume" type="button">
+          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" aria-hidden="true">
+            <path d="M6 4.5L16 10L6 15.5V4.5Z" fill="currentColor"/>
+          </svg>
+          Reprendre la partie
+        </button>
+
+        <section class="settings-group">
+          <h3 class="settings-group__title">Son</h3>
+          <label class="toggle-option" for="sm-sfx-toggle">
+            <input type="checkbox" id="sm-sfx-toggle" class="toggle-option__input" checked>
+            <span class="toggle-option__track" aria-hidden="true"><span class="toggle-option__thumb"></span></span>
+            <span class="toggle-option__text">
+              <span class="toggle-option__label">Effets sonores</span>
+              <span class="toggle-option__desc">Clics, combats, victoire</span>
+            </span>
+          </label>
+          <label class="toggle-option" for="sm-music-toggle">
+            <input type="checkbox" id="sm-music-toggle" class="toggle-option__input">
+            <span class="toggle-option__track" aria-hidden="true"><span class="toggle-option__thumb"></span></span>
+            <span class="toggle-option__text">
+              <span class="toggle-option__label">Musique d'ambiance</span>
+              <span class="toggle-option__desc">Fond sonore atmosphérique</span>
+            </span>
+          </label>
+        </section>
+
+        <section class="settings-group">
+          <h3 class="settings-group__title">Partie</h3>
+          <div class="settings-actions">
+            <button id="btn-sm-save" class="btn btn--secondary" type="button">
+              <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="15" height="15" aria-hidden="true">
+                <rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/>
+                <rect x="6.5" y="3" width="7" height="5.5" rx="0.8" stroke="currentColor" stroke-width="1.4" fill="none"/>
+                <rect x="5" y="11" width="10" height="5" rx="1" stroke="currentColor" stroke-width="1.4" fill="none"/>
+              </svg>
+              Sauvegarder
+            </button>
+            <button id="btn-sm-restart" class="btn btn--secondary" type="button">
+              <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="15" height="15" aria-hidden="true">
+                <path d="M4 10a6 6 0 1 1 1.8 4.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M4 14.5V10H8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Recommencer
+            </button>
+            <button id="btn-sm-menu" class="btn btn--secondary" type="button">
+              <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="15" height="15" aria-hidden="true">
+                <path d="M4 10H16M4 10L8 6M4 10L8 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Menu principal
+            </button>
+            <button id="btn-sm-reset" class="btn btn--ghost btn--small settings-actions__danger" type="button">
+              Effacer la sauvegarde
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

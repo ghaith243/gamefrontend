@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Cavalier</title>
+  <desc id="desc">Pièce de cavalier style échecs pour une unité de jeu.</desc>
+
+  <defs>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="42%" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <!-- Base inférieure -->
+    <path
+      d="M96 444
+         C96 428 109 416 125 416
+         H387
+         C403 416 416 428 416 444
+         V464
+         C416 473 409 480 400 480
+         H112
+         C103 480 96 473 96 464
+         Z"
+      fill="currentColor"
+    />
+
+    <!-- Base supérieure -->
+    <path
+      d="M132 414
+         C132 397 146 384 163 384
+         H349
+         C366 384 380 397 380 414
+         V435
+         H132
+         Z"
+      fill="currentColor"
+    />
+
+    <!-- Corps principal du cavalier -->
+    <path
+      d="M217 388
+         C214 354 220 326 236 298
+         C249 276 267 257 284 237
+         C304 213 319 187 309 162
+         C300 140 276 127 247 129
+         C217 131 193 145 171 166
+         L118 216
+         C105 228 101 247 109 264
+         C120 287 149 295 169 280
+         L203 255
+         C216 245 230 243 244 251
+         C226 281 211 321 207 357
+         C205 373 208 384 217 388
+         Z"
+      fill="currentColor"
+    />
+
+    <!-- Tête et cou -->
+    <path
+      d="M166 166
+         C188 124 230 98 276 100
+         L280 60
+         C281 51 292 48 298 55
+         L335 99
+         C374 114 400 145 410 185
+         C424 244 391 318 354 388
+         H220
+         C220 354 232 319 253 288
+         C270 263 294 240 309 215
+         C323 191 325 169 312 151
+         C295 128 258 123 224 135
+         C200 144 182 157 166 166
+         Z"
+      fill="currentColor"
+    />
+
+    <!-- Museau -->
+    <path
+      d="M163 170
+         L106 222
+         C94 233 91 251 99 266
+         C110 286 135 292 153 280
+         L198 249
+         C210 241 224 239 238 245
+         C226 215 200 188 163 170
+         Z"
+      fill="currentColor"
+    />
+
+    <!-- Oreille -->
+    <path
+      d="M276 64
+         L318 116
+         L271 108
+         Z"
+      fill="currentColor"
+    />
+
+    <!-- Brillance premium -->
+    <path
+      d="M166 166
+         C188 124 230 98 276 100
+         L280 60
+         C281 51 292 48 298 55
+         L335 99
+         C374 114 400 145 410 185
+         C424 244 391 318 354 388
+         H220
+         C220 354 232 319 253 288
+         C270 263 294 240 309 215
+         C323 191 325 169 312 151
+         C295 128 258 123 224 135
+         C200 144 182 157 166 166
+         L106 222
+         C94 233 91 251 99 266
+         C110 286 135 292 153 280
+         L198 249
+         C210 241 224 239 238 245
+         C226 215 200 188 163 170
+         Z"
+      fill="url(#shine)"
+      opacity="0.65"
+    />
+
+    <!-- Œil discret -->
+    <circle cx="294" cy="145" r="11" fill="#ffffff" opacity="0.22"/>
+    <circle cx="297" cy="143" r="4" fill="#ffffff" opacity="0.42"/>
+  </g>
+</svg>

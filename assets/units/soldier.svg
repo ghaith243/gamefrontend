@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="120 128 272 268">
+  <!-- Casque (dôme) avec étoile en creux -->
+  <path fill-rule="evenodd" fill="#ffffff" opacity="0.94"
+    d="M178 234 C181 178 214 142 256 142 C298 142 331 178 334 234 H178 Z
+       M256 173 L266 195 L290 198 L272 214 L277 238 L256 225 L235 238 L240 214 L222 198 L246 195 Z"/>
+
+  <!-- Visière avec fente en creux -->
+  <path fill-rule="evenodd" fill="#ffffff" opacity="0.97"
+    d="M166 231 H346 C355 231 362 238 362 247 C362 256 355 263 346 263 H166 C157 263 150 256 150 247 C150 238 157 231 166 231 Z
+       M197 247 H315 C322 247 327 252 327 259 C327 266 322 271 315 271 H197 C190 271 185 266 185 259 C185 252 190 247 197 247 Z"/>
+
+  <!-- Corps / armure -->
+  <path d="M204 288 H308 C322 288 334 299 336 313 L348 382 H164 L176 313 C178 299 190 288 204 288 Z"
+    fill="#ffffff" opacity="0.92"/>
+
+  <!-- Plaque centrale (ombre douce) -->
+  <path d="M256 296 L296 382 H216 Z" fill="#ffffff" opacity="0.60"/>
+
+  <!-- Épaule gauche -->
+  <path d="M163 315 C174 294 191 284 214 284 H230 L210 382 H142 L151 337 C153 329 157 321 163 315 Z"
+    fill="#ffffff" opacity="0.76"/>
+
+  <!-- Épaule droite -->
+  <path d="M349 315 C338 294 321 284 298 284 H282 L302 382 H370 L361 337 C359 329 355 321 349 315 Z"
+    fill="#ffffff" opacity="0.76"/>
+</svg>

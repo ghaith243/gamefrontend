@@ -1,0 +1,19 @@
+# Système
+.DS_Store
+Thumbs.db
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Dépendances (si ajoutées plus tard)
+node_modules/
+
+# Logs
+*.log
+
+# Fichiers temporaires
+*.tmp
+*.bak
